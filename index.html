@@ -23,7 +23,7 @@ button,input,select,textarea{font-family:inherit}button{cursor:pointer}
 
 .header{position:sticky;top:0;z-index:5000;background:rgba(255,255,255,.94);backdrop-filter:blur(22px);border-bottom:1px solid var(--border);animation:headerDown .6s ease}
 @keyframes headerDown{from{transform:translateY(-100%);opacity:0}to{transform:translateY(0);opacity:1}}
-.header-top{min-height:72px;display:flex;align-items:center;gap:25px;padding:10px 5%}
+.header-top{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:25px;padding:10px 5%}
 .logo{display:flex;align-items:center;flex-shrink:0}.logo img{width:115px;max-height:50px;object-fit:contain;transition:.3s}.logo:hover img{transform:scale(1.07)}
 .search{flex:1;max-width:680px;position:relative}.search input{width:100%;height:45px;border:1px solid #dddde5;border-radius:13px;padding:0 48px 0 17px;background:#f6f6f8;outline:none;font-size:14px;transition:.3s}.search input:focus{background:white;border-color:var(--purple);box-shadow:0 0 0 4px #8b5cf61a,0 8px 25px #8b5cf615;transform:translateY(-1px)}.search-icon{position:absolute;right:16px;top:12px;transition:.3s}.search:focus-within .search-icon{transform:scale(1.2) rotate(-10deg)}
 .header-buttons{display:flex;gap:8px}.header-btn{width:43px;height:43px;border:0;border-radius:12px;background:#f2f2f5;font-size:19px;position:relative;transition:.25s}.header-btn:hover{background:#e8e3ff;transform:translateY(-3px) rotate(2deg);box-shadow:0 8px 20px #8b5cf620}
@@ -71,7 +71,7 @@ footer{background:#08080b;color:white;padding:50px 5%}.footer-grid{display:grid;
 .toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,100px);background:#111;color:white;padding:13px 18px;border-radius:12px;font-size:13px;z-index:12000;opacity:0;transition:.35s}.toast.show{opacity:1;transform:translate(-50%,0)}
 
 @media(max-width:1000px){.categories{grid-template-columns:repeat(3,1fr)}.products,.related-products{grid-template-columns:repeat(3,1fr)}.footer-grid{grid-template-columns:2fr 1fr 1fr}}
-@media(max-width:700px){.header-top{padding:10px 15px;flex-wrap:wrap;gap:10px}.logo img{width:90px}.search{order:3;flex-basis:100%;max-width:none}.navigation{justify-content:flex-start;padding:0 10px}.navigation a{font-size:11px;padding:8px 11px}.hero{margin:15px;min-height:470px;padding:35px 25px;border-radius:23px}.hero h1{letter-spacing:-2.5px}.hero-decoration{width:230px;height:230px;right:-70px;top:30px}.hero-decoration::before{width:140px;height:140px;left:44px;top:44px}.section{padding:45px 15px}.section-title{font-size:23px}.categories{grid-template-columns:repeat(3,1fr);gap:8px}.category{padding:18px 5px}.category-icon{font-size:25px}.category-name{font-size:10px}.product-toolbar{display:none}.products,.related-products{grid-template-columns:repeat(2,1fr);gap:10px}.product-image{height:170px}.product-info{padding:12px}.product-name{font-size:13px}.price{font-size:15px}.order-btn{padding:8px;font-size:10px}.features,.team,.services{grid-template-columns:1fr}.about{padding:40px 25px;border-radius:23px}.about h2{font-size:32px}.contact{padding:40px 20px;border-radius:22px}.contact h2{font-size:28px}.footer-grid{grid-template-columns:1fr 1fr}.related-heading{align-items:flex-start;flex-direction:column;gap:5px}.search-status.show{align-items:flex-start;flex-direction:column}}
+@media(max-width:700px){.header-top{padding:10px 15px;flex-wrap:wrap;gap:10px}.logo img{width:90px}.navigation{justify-content:flex-start;padding:0 10px}.navigation a{font-size:11px;padding:8px 11px}.hero{margin:15px;min-height:470px;padding:35px 25px;border-radius:23px}.hero h1{letter-spacing:-2.5px}.hero-decoration{width:230px;height:230px;right:-70px;top:30px}.hero-decoration::before{width:140px;height:140px;left:44px;top:44px}.section{padding:45px 15px}.section-title{font-size:23px}.categories{grid-template-columns:repeat(3,1fr);gap:8px}.category{padding:18px 5px}.category-icon{font-size:25px}.category-name{font-size:10px}.product-toolbar{display:none}.products,.related-products{grid-template-columns:repeat(2,1fr);gap:10px}.product-image{height:170px}.product-info{padding:12px}.product-name{font-size:13px}.price{font-size:15px}.order-btn{padding:8px;font-size:10px}.features,.team,.services{grid-template-columns:1fr}.about{padding:40px 25px;border-radius:23px}.about h2{font-size:32px}.contact{padding:40px 20px;border-radius:22px}.contact h2{font-size:28px}.footer-grid{grid-template-columns:1fr 1fr}.related-heading{align-items:flex-start;flex-direction:column;gap:5px}.search-status.show{align-items:flex-start;flex-direction:column}}
 
 /* EXTRA RYZO MOTION */
 .loading-screen::after{content:"";position:absolute;width:280px;height:280px;border:1px solid #8b5cf633;border-radius:50%;box-shadow:0 0 90px #8b5cf622 inset;animation:loadingOrbit 3.5s linear infinite;pointer-events:none}
@@ -98,10 +98,6 @@ footer{background:#08080b;color:white;padding:50px 5%}.footer-grid{display:grid;
 <a href="#home" class="logo">
 <img src="ryzo-logo.png" alt="Ryzo Logo">
 </a>
-<div class="search">
-<input id="searchInput" type="text" autocomplete="off" placeholder="Search products, gadgets & more...">
-<span class="search-icon">🔍</span>
-</div>
 <div class="header-buttons">
 <button class="header-btn" id="wishlistButton" title="Wishlist">♡</button>
 <button class="header-btn" id="cartButton" title="Shopping Cart">🛒<span class="cart-count" id="cartCount">0</span></button>
@@ -134,23 +130,7 @@ footer{background:#08080b;color:white;padding:50px 5%}.footer-grid{display:grid;
 <div class="hero-decoration"></div>
 </section>
 
-<section class="section" id="categories">
-<div class="section-header">
-<div>
-<div class="section-title">Browse Categories</div>
-<div class="section-subtitle">Find what you're looking for faster.</div>
-</div>
-</div>
 
-<div class="categories">
-<div class="category" data-category="Mobile"><div class="category-icon">📱</div><div class="category-name">Mobile</div></div>
-<div class="category" data-category="Computers"><div class="category-icon">💻</div><div class="category-name">Computers</div></div>
-<div class="category" data-category="Audio"><div class="category-icon">🎧</div><div class="category-name">Audio</div></div>
-<div class="category" data-category="Electronics"><div class="category-icon">🔌</div><div class="category-name">Electronics</div></div>
-<div class="category" data-category="Gaming"><div class="category-icon">🎮</div><div class="category-name">Gaming</div></div>
-<div class="category" data-category="Home"><div class="category-icon">🏠</div><div class="category-name">Home</div></div>
-</div>
-</section>
 
 <section class="section">
 <div class="features">
@@ -797,12 +777,8 @@ unique.values()
 
 function renderCurrentProducts(){
 
-const query=
-document
-.getElementById("searchInput")
-.value
-.trim()
-.toLowerCase();
+const searchInput = document.getElementById("searchInput");
+const query = searchInput ? searchInput.value.trim().toLowerCase() : "";
 
 let visibleProducts=[];
 
@@ -824,14 +800,11 @@ query
 
 renderProducts(visibleProducts);
 
-document
-.getElementById("searchStatus")
-.classList.add("show");
+const searchStatus = document.getElementById("searchStatus");
+if(searchStatus) searchStatus.classList.add("show");
 
-document
-.getElementById("searchStatusText")
-.textContent=
-`"${document.getElementById("searchInput").value.trim()}"`;
+const searchStatusText = document.getElementById("searchStatusText");
+if(searchStatusText) searchStatusText.textContent = `"${query}"`;
 
 const related=
 findRelatedProducts(
@@ -843,7 +816,7 @@ p=>Number(p.id)
 
 renderRelatedProducts(
 related,
-document.getElementById("searchInput").value.trim()
+query
 );
 
 return;
@@ -868,13 +841,11 @@ selectedCategory.toLowerCase();
 
 renderProducts(visibleProducts);
 
-document
-.getElementById("searchStatus")
-.classList.remove("show");
+const searchStatus = document.getElementById("searchStatus");
+if(searchStatus) searchStatus.classList.remove("show");
 
-document
-.getElementById("relatedSection")
-.style.display="none";
+const relatedSection = document.getElementById("relatedSection");
+if(relatedSection) relatedSection.style.display="none";
 
 }
 
@@ -893,6 +864,8 @@ document.getElementById(
 "relatedGrid"
 );
 
+if(!section || !grid) return;
+
 if(!relatedList.length){
 
 section.style.display="none";
@@ -902,12 +875,13 @@ return;
 
 section.style.display="block";
 
-document
-.getElementById("relatedSubtitle")
-.textContent=
+const relatedSubtitle = document.getElementById("relatedSubtitle");
+if(relatedSubtitle){
+relatedSubtitle.textContent=
 query
 ?`Products related to "${query}".`
 :"Products you may also like.";
+}
 
 grid.innerHTML="";
 
@@ -932,15 +906,13 @@ grid.appendChild(card);
 
 function clearSearch(){
 
-document
-.getElementById("searchInput")
-.value="";
+const searchInput = document.getElementById("searchInput");
+if(searchInput) searchInput.value="";
 
 selectedCategory="all";
 
-document
-.getElementById("categoryFilter")
-.value="all";
+const categoryFilter = document.getElementById("categoryFilter");
+if(categoryFilter) categoryFilter.value="all";
 
 document
 .querySelectorAll(".category")
@@ -1628,36 +1600,21 @@ if(wishlistButton) wishlistButton.addEventListener("click",()=>window.location.h
 
 function setupEvents(){
 
-document
-.getElementById("searchInput")
-.addEventListener(
-"input",
-renderCurrentProducts
+const searchInput = document.getElementById("searchInput");
+if(searchInput){
+searchInput.addEventListener("input", renderCurrentProducts);
+}
+
+const categoryFilter = document.getElementById("categoryFilter");
+if(categoryFilter){
+categoryFilter.addEventListener("change", function(){
+selectedCategory=this.value;
+document.querySelectorAll(".category").forEach(c=>
+c.classList.toggle("selected", c.dataset.category===selectedCategory)
 );
-
-document
-.getElementById("categoryFilter")
-.addEventListener(
-"change",
-function(){
-
-selectedCategory=
-this.value;
-
-document
-.querySelectorAll(".category")
-.forEach(
-c=>
-c.classList.toggle(
-"selected",
-c.dataset.category===
-selectedCategory
-)
-);
-
 renderCurrentProducts();
-
 });
+}
 
 document
 .querySelectorAll(".category")
@@ -1671,10 +1628,8 @@ function(){
 selectedCategory=
 this.dataset.category;
 
-document
-.getElementById("categoryFilter")
-.value=
-selectedCategory;
+const filter = document.getElementById("categoryFilter");
+if(filter) filter.value = selectedCategory;
 
 document
 .querySelectorAll(".category")
@@ -1786,15 +1741,13 @@ id=>Number(id)===Number(p.id)
 
 selectedCategory="all";
 
-document
-.getElementById("categoryFilter")
-.value="all";
+const filter = document.getElementById("categoryFilter");
+if(filter) filter.value="all";
 
 renderProducts(wished);
 
-document
-.getElementById("relatedSection")
-.style.display="none";
+const related = document.getElementById("relatedSection");
+if(related) related.style.display="none";
 
 scrollToProducts();
 
