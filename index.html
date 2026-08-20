@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ryzo — Modern Online Marketplace</title>
+<link rel="icon" type="image/jpeg" href="ryzo-logo.jpeg">
+<meta name="description" content="Ryzo — Technology, gadgets, electronics and more. Shop online and order easily through WhatsApp.">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,Arial,sans-serif;scroll-behavior:smooth}
+:root{--black:#08080b;--dark:#111116;--purple:#8b5cf6;--purple2:#a78bfa;--light:#f7f7fa;--white:#fff;--text:#17171c;--muted:#777782;--border:#e9e9ee;--green:#25D366}
+body{background:var(--light);color:var(--text);overflow-x:hidden}
+button,input,select,textarea{font-family:inherit}button{cursor:pointer}
+::-webkit-scrollbar{width:9px}::-webkit-scrollbar-track{background:#f1f1f4}::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#8b5cf6,#5b21b6);border-radius:20px}
+
+.loading-screen{position:fixed;inset:0;z-index:99999;background:#08080b;color:#fff;display:flex;align-items:center;justify-content:center;transition:opacity .7s ease,visibility .7s ease}
+.loading-screen.hide{opacity:0;visibility:hidden}
+.loader-box{text-align:center;animation:loaderAppear .8s ease}
+.loader-logo{width:110px;max-height:70px;object-fit:contain;border-radius:12px;margin-bottom:25px;animation:logoPulse 1.8s ease-in-out infinite}
+.loader-ring{width:38px;height:38px;border:3px solid #ffffff22;border-top-color:#a78bfa;border-radius:50%;animation:spin .8s linear infinite;margin:auto}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes loaderAppear{from{opacity:0;transform:scale(.7) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}@keyframes logoPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06);filter:drop-shadow(0 0 25px #8b5cf6aa)}}
+
+.header{position:sticky;top:0;z-index:5000;background:rgba(255,255,255,.94);backdrop-filter:blur(22px);border-bottom:1px solid var(--border);animation:headerDown .6s ease}
+@keyframes headerDown{from{transform:translateY(-100%);opacity:0}to{transform:translateY(0);opacity:1}}
+.header-top{min-height:72px;display:flex;align-items:center;gap:25px;padding:10px 5%}
+.logo{display:flex;align-items:center;flex-shrink:0}.logo img{width:115px;max-height:50px;object-fit:contain;transition:.3s}.logo:hover img{transform:scale(1.07)}
+.search{flex:1;max-width:680px;position:relative}.search input{width:100%;height:45px;border:1px solid #dddde5;border-radius:13px;padding:0 48px 0 17px;background:#f6f6f8;outline:none;font-size:14px;transition:.3s}.search input:focus{background:white;border-color:var(--purple);box-shadow:0 0 0 4px #8b5cf61a,0 8px 25px #8b5cf615;transform:translateY(-1px)}.search-icon{position:absolute;right:16px;top:12px;transition:.3s}.search:focus-within .search-icon{transform:scale(1.2) rotate(-10deg)}
+.header-buttons{display:flex;gap:8px}.header-btn{width:43px;height:43px;border:0;border-radius:12px;background:#f2f2f5;font-size:19px;position:relative;transition:.25s}.header-btn:hover{background:#e8e3ff;transform:translateY(-3px) rotate(2deg);box-shadow:0 8px 20px #8b5cf620}
+.cart-count{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;background:#8b5cf6;color:#fff;border-radius:20px;font-size:10px;display:flex;align-items:center;justify-content:center;font-weight:800}
+
+.navigation{min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border-top:1px solid #f1f1f3;overflow-x:auto}.navigation a{text-decoration:none;color:#555;font-size:13px;font-weight:600;padding:8px 15px;border-radius:9px;white-space:nowrap;transition:.25s}.navigation a:hover,.navigation a.active{background:#f0ebff;color:#6d3de0;transform:translateY(-2px)}
+
+.hero{margin:25px 5% 0;min-height:450px;border-radius:30px;overflow:hidden;position:relative;display:flex;align-items:center;padding:60px 7%;color:white;background:radial-gradient(circle at 80% 20%,#8b5cf650,transparent 35%),radial-gradient(circle at 100% 100%,#6d28d950,transparent 35%),linear-gradient(120deg,#08080b,#18131f);animation:heroAppear .9s ease}
+@keyframes heroAppear{from{opacity:0;transform:translateY(30px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.hero-content{position:relative;z-index:3;max-width:680px}.hero-badge{display:inline-block;padding:8px 14px;border-radius:30px;border:1px solid #ffffff22;background:#ffffff0d;color:#ddd;font-size:12px;margin-bottom:20px;animation:badgeFloat 3s ease-in-out infinite}
+@keyframes badgeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.hero h1{font-size:clamp(40px,6vw,72px);line-height:1;letter-spacing:-4px;margin-bottom:20px;animation:textReveal .9s ease .15s both}.hero h1 span{color:var(--purple2)}.hero p{max-width:570px;color:#c6c6cc;line-height:1.7;font-size:16px;margin-bottom:30px;animation:textReveal .9s ease .3s both}
+@keyframes textReveal{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap}.primary-btn{padding:14px 22px;border:0;border-radius:12px;background:white;color:#111;font-weight:700;transition:.3s}.primary-btn:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 15px 35px #0007}.secondary-btn{padding:14px 22px;border:1px solid #ffffff2a;border-radius:12px;background:#ffffff0d;color:white;font-weight:700;transition:.3s}.secondary-btn:hover{background:#ffffff18;transform:translateY(-4px)}
+.hero-decoration{position:absolute;right:7%;width:350px;height:350px;border-radius:50%;border:1px solid #ffffff18;box-shadow:0 0 100px #8b5cf640;animation:orb 8s ease-in-out infinite}.hero-decoration:before{content:"";position:absolute;width:210px;height:210px;border-radius:50%;border:1px solid #ffffff20;left:70px;top:70px;animation:orb2 5s linear infinite}
+@keyframes orb{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(-20px,15px) rotate(180deg)}}@keyframes orb2{to{transform:rotate(360deg)}}
+
+.section{padding:70px 5%}.section-header{display:flex;justify-content:space-between;align-items:end;margin-bottom:25px}.section-title{font-size:30px;font-weight:800;letter-spacing:-1px}.section-subtitle{color:var(--muted);font-size:14px;margin-top:7px}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}.category{background:white;border:1px solid var(--border);border-radius:18px;padding:25px 10px;text-align:center;transition:.3s}.category:hover,.category.selected{transform:translateY(-7px) scale(1.02);border-color:#c4b5fd;box-shadow:0 15px 35px #0000000c;background:#fcfaff}.category-icon{font-size:32px;margin-bottom:12px;transition:.3s}.category:hover .category-icon{transform:scale(1.2) rotate(-5deg)}.category-name{font-size:13px;font-weight:700}
+
+.product-toolbar{display:flex;gap:10px;align-items:center}.product-filter{border:1px solid #ddd;background:white;padding:10px 13px;border-radius:10px;outline:none;font-size:13px}
+.search-status{display:none;margin-bottom:22px;padding:15px 18px;background:white;border:1px solid #e8e1ff;border-radius:15px;animation:slideDown .4s ease}.search-status.show{display:flex;justify-content:space-between;align-items:center;gap:15px}.search-status strong{color:#6d3de0}.clear-search{border:0;background:#f0ebff;color:#6d3de0;padding:8px 12px;border-radius:8px;font-size:11px;font-weight:700}
+@keyframes slideDown{from{opacity:0;transform:translateY(-15px)}to{opacity:1;transform:translateY(0)}}
+
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.product{background:white;border:1px solid var(--border);border-radius:19px;overflow:hidden;transition:.35s;position:relative;animation:productAppear .5s ease both}.product:hover{transform:translateY(-8px);box-shadow:0 18px 45px #00000010,0 0 0 1px #8b5cf620}
+@keyframes productAppear{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.product-image{height:220px;background:#f0f0f4;position:relative;overflow:hidden}.product-image img{width:100%;height:100%;object-fit:cover;transition:.5s}.product:hover img{transform:scale(1.08)}
+.badge{position:absolute;left:12px;top:12px;background:#111;color:#fff;padding:6px 9px;border-radius:7px;font-size:10px;font-weight:800;z-index:2}.out-badge{background:#dc2626}.wishlist{position:absolute;right:12px;top:12px;width:36px;height:36px;border:0;border-radius:50%;background:#ffffffdf;cursor:pointer;font-size:18px;z-index:3;transition:.25s}.wishlist:hover{transform:scale(1.15)}.wishlist.active{color:#ef4444}
+.product-info{padding:17px}.product-category{color:#999;font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}.product-name{font-size:15px;font-weight:750;margin-bottom:8px;min-height:36px}.product-description{color:#888;font-size:11px;line-height:1.5;height:34px;overflow:hidden;margin-bottom:10px}.rating{font-size:12px;color:#777;margin-bottom:13px}.price-row{display:flex;justify-content:space-between;align-items:center;gap:8px}.price{font-size:18px;font-weight:800}.order-btn{border:0;background:#111;color:#fff;padding:9px 12px;border-radius:9px;font-size:11px;font-weight:700;transition:.25s}.order-btn:hover{background:var(--purple);transform:scale(1.05)}.order-btn:disabled{background:#ccc;cursor:not-allowed}.stock-text{color:#16a34a;font-size:10px;margin-top:8px}.stock-text.low{color:#dc2626}
+.related-section{margin-top:55px;padding-top:35px;border-top:1px solid #e5e5ea;animation:relatedReveal .6s ease}.related-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}.related-heading h2{font-size:25px;letter-spacing:-.7px}.related-heading p{color:#888;font-size:12px;margin-top:5px}.related-products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@keyframes relatedReveal{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+.empty-products{grid-column:1/-1;background:white;border:1px solid var(--border);border-radius:20px;padding:70px 20px;text-align:center}.empty-products .icon{font-size:45px;margin-bottom:15px}.empty-products h3{margin-bottom:7px}.empty-products p{color:#888;font-size:13px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature{background:#111;color:white;border-radius:20px;padding:27px;display:flex;gap:16px;align-items:center;transition:.3s}.feature:hover{transform:translateY(-7px);box-shadow:0 20px 40px #0002}.feature-icon{font-size:30px}.feature h3{font-size:15px;margin-bottom:6px}.feature p{color:#999;font-size:12px;line-height:1.5}
+.about{background:#111;color:white;border-radius:30px;padding:60px 7%;position:relative;overflow:hidden}.about-content{position:relative;z-index:2;max-width:800px}.about-label{color:#a78bfa;text-transform:uppercase;font-size:11px;font-weight:800;letter-spacing:2px;margin-bottom:12px}.about h2{font-size:42px;letter-spacing:-2px;margin-bottom:20px}.about p{color:#aaa;line-height:1.8;font-size:15px;margin-bottom:15px}.about-glow{position:absolute;width:300px;height:300px;border-radius:50%;background:#8b5cf625;filter:blur(40px);right:-100px;top:-100px;animation:glowMove 6s ease-in-out infinite}
+@keyframes glowMove{50%{transform:translate(-80px,80px) scale(1.2)}}
+.team{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}.team-card{background:white;border:1px solid var(--border);border-radius:20px;padding:27px;display:flex;align-items:center;gap:20px;transition:.3s}.team-card:hover{transform:translateY(-6px);box-shadow:0 15px 35px #0000000c}.team-avatar{width:70px;height:70px;border-radius:20px;background:linear-gradient(135deg,#111,#8b5cf6);color:white;display:flex;justify-content:center;align-items:center;font-size:22px;font-weight:800;flex-shrink:0}.team-name{font-size:18px;font-weight:800;margin-bottom:5px}.team-role{color:#7c4ee4;font-size:12px;font-weight:700;margin-bottom:9px}.team-description{color:#777;font-size:12px;line-height:1.5}
+.services{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}.service-card{background:white;border:1px solid var(--border);border-radius:22px;padding:30px;transition:.3s}.service-card:hover{transform:translateY(-7px);box-shadow:0 18px 40px #0000000d}.service-icon{width:55px;height:55px;display:flex;align-items:center;justify-content:center;border-radius:15px;background:#f0ebff;font-size:25px;margin-bottom:18px}.service-card h3{font-size:20px;margin-bottom:9px}.service-card p{color:#777;font-size:13px;line-height:1.6;margin-bottom:20px}.service-link{display:inline-block;text-decoration:none;color:#7041dc;font-size:13px;font-weight:800;transition:.2s}.service-link:hover{transform:translateX(5px)}
+.contact{background:linear-gradient(120deg,#111,#191324);color:white;border-radius:30px;padding:55px;text-align:center}.contact h2{font-size:35px;margin-bottom:10px}.contact p{color:#aaa;margin-bottom:25px;font-size:14px}.whatsapp{display:inline-flex;align-items:center;gap:9px;padding:14px 23px;background:#25D366;color:white;border-radius:12px;text-decoration:none;font-weight:800;font-size:13px;transition:.3s}.whatsapp:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 12px 30px #25d36655}
+footer{background:#08080b;color:white;padding:50px 5%}.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:35px}.footer-logo img{width:110px;background:white;border-radius:8px;padding:5px}.footer-description{color:#777;max-width:350px;font-size:13px;line-height:1.7;margin-top:15px}.footer h3{font-size:14px;margin-bottom:15px}.footer a{display:block;color:#777;text-decoration:none;font-size:13px;margin-bottom:9px;transition:.2s}.footer a:hover{color:#a78bfa;transform:translateX(4px)}.copyright{border-top:1px solid #202024;margin-top:40px;padding-top:20px;color:#555;font-size:11px}
+
+.overlay{position:fixed;inset:0;background:#0008;z-index:8000;opacity:0;visibility:hidden;transition:.3s}.overlay.show{opacity:1;visibility:visible}.cart-drawer{position:fixed;right:0;top:0;width:min(430px,100%);height:100vh;background:white;z-index:9000;transform:translateX(100%);transition:.4s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}.cart-drawer.open{transform:translateX(0)}.cart-header{padding:20px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}.cart-header h2{font-size:20px}.close-btn{width:36px;height:36px;border:0;background:#f2f2f5;border-radius:10px;font-size:18px;transition:.2s}.close-btn:hover{transform:rotate(90deg);background:#e9e2ff}.cart-items{flex:1;overflow-y:auto;padding:15px 20px}.cart-empty{text-align:center;padding:70px 20px;color:#888}.cart-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #eee}.cart-item img{width:65px;height:65px;object-fit:cover;border-radius:11px;background:#f2f2f5}.cart-item-info{flex:1}.cart-item-name{font-size:13px;font-weight:700;margin-bottom:5px}.cart-item-price{font-size:12px;color:#777}.qty{display:flex;align-items:center;gap:7px;margin-top:8px}.qty button{width:25px;height:25px;border:0;background:#eee;border-radius:6px}.remove-item{border:0;background:none;color:#dc2626;font-size:11px;margin-top:8px}.cart-footer{border-top:1px solid #eee;padding:20px}.total-row{display:flex;justify-content:space-between;font-size:18px;font-weight:800;margin-bottom:15px}.checkout-btn{width:100%;padding:14px;border:0;border-radius:11px;background:#25D366;color:white;font-weight:800;font-size:14px;transition:.25s}.checkout-btn:hover{transform:translateY(-3px);box-shadow:0 10px 25px #25d36644}
+
+.modal{position:fixed;inset:0;z-index:10000;background:#0009;display:flex;justify-content:center;align-items:center;padding:20px;opacity:0;visibility:hidden;transition:.3s;backdrop-filter:blur(5px)}.modal.show{opacity:1;visibility:visible}.modal-box{width:min(650px,100%);max-height:90vh;overflow-y:auto;background:white;border-radius:22px;padding:25px;transform:translateY(30px) scale(.96);transition:.35s}.modal.show .modal-box{transform:translateY(0) scale(1)}.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.modal-header h2{font-size:21px}.form-group{margin-bottom:13px}.form-group label{display:block;font-size:12px;font-weight:700;margin-bottom:6px}.form-group input,.form-group textarea{width:100%;border:1px solid #ddd;border-radius:10px;padding:12px;outline:none}.form-group textarea{min-height:80px;resize:vertical}.checkout-summary{background:#f7f7fa;padding:14px;border-radius:12px;margin:15px 0;font-size:13px}.checkout-submit{width:100%;padding:14px;border:0;border-radius:11px;background:#25D366;color:white;font-weight:800}.detail-related{margin-top:25px;border-top:1px solid #eee;padding-top:20px}.detail-related h3{font-size:16px;margin-bottom:12px}.detail-related-list{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px}.detail-related-item{min-width:135px;background:#f7f7fa;border-radius:12px;padding:8px;cursor:pointer;transition:.25s}.detail-related-item:hover{transform:translateY(-4px);background:#f0ebff}.detail-related-item img{width:100%;height:90px;object-fit:cover;border-radius:9px;margin-bottom:7px}.detail-related-item strong{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.detail-related-item span{color:#7041dc;font-size:11px;font-weight:800}
+
+.toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,100px);background:#111;color:white;padding:13px 18px;border-radius:12px;font-size:13px;z-index:12000;opacity:0;transition:.35s}.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:1000px){.categories{grid-template-columns:repeat(3,1fr)}.products,.related-products{grid-template-columns:repeat(3,1fr)}.footer-grid{grid-template-columns:2fr 1fr 1fr}}
+@media(max-width:700px){.header-top{padding:10px 15px;flex-wrap:wrap;gap:10px}.logo img{width:90px}.search{order:3;flex-basis:100%;max-width:none}.navigation{justify-content:flex-start;padding:0 10px}.navigation a{font-size:11px;padding:8px 11px}.hero{margin:15px;min-height:470px;padding:35px 25px;border-radius:23px}.hero h1{letter-spacing:-2.5px}.hero-decoration{width:230px;height:230px;right:-70px;top:30px}.hero-decoration::before{width:140px;height:140px;left:44px;top:44px}.section{padding:45px 15px}.section-title{font-size:23px}.categories{grid-template-columns:repeat(3,1fr);gap:8px}.category{padding:18px 5px}.category-icon{font-size:25px}.category-name{font-size:10px}.product-toolbar{display:none}.products,.related-products{grid-template-columns:repeat(2,1fr);gap:10px}.product-image{height:170px}.product-info{padding:12px}.product-name{font-size:13px}.price{font-size:15px}.order-btn{padding:8px;font-size:10px}.features,.team,.services{grid-template-columns:1fr}.about{padding:40px 25px;border-radius:23px}.about h2{font-size:32px}.contact{padding:40px 20px;border-radius:22px}.contact h2{font-size:28px}.footer-grid{grid-template-columns:1fr 1fr}.related-heading{align-items:flex-start;flex-direction:column;gap:5px}.search-status.show{align-items:flex-start;flex-direction:column}}
+
+/* EXTRA RYZO MOTION */
+.loading-screen::after{content:"";position:absolute;width:280px;height:280px;border:1px solid #8b5cf633;border-radius:50%;box-shadow:0 0 90px #8b5cf622 inset;animation:loadingOrbit 3.5s linear infinite;pointer-events:none}
+@keyframes loadingOrbit{0%{transform:rotate(0deg) scale(.82);opacity:.25}50%{transform:rotate(180deg) scale(1.08);opacity:.8}100%{transform:rotate(360deg) scale(.82);opacity:.25}}
+.product{will-change:transform}.product::after{content:"";position:absolute;inset:0;border-radius:19px;pointer-events:none;opacity:0;background:linear-gradient(120deg,transparent 20%,#ffffff55 48%,transparent 75%);transform:translateX(-130%)}.product:hover::after{opacity:1;animation:productShine .8s ease}@keyframes productShine{to{transform:translateX(130%)}}
+.category,.feature,.team-card,.service-card{will-change:transform}
+.category:active,.header-btn:active,.primary-btn:active,.secondary-btn:active,.order-btn:active,.checkout-btn:active,.close-btn:active{transform:scale(.96)}
+.detail-related-item{position:relative;overflow:hidden}.detail-related-item::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 25%,#ffffff66 50%,transparent 75%);transform:translateX(-130%);pointer-events:none}.detail-related-item:hover::after{animation:miniShine .7s ease}@keyframes miniShine{to{transform:translateX(130%)}}
+.toast.show{animation:toastBounce .45s cubic-bezier(.2,.8,.2,1)}@keyframes toastBounce{0%{transform:translate(-50%,100px)}65%{transform:translate(-50%,-8px)}100%{transform:translate(-50%,0)}}
+</style>
+</head>
+
+<body>
+
+<div class="loading-screen" id="loadingScreen">
+<div class="loader-box">
+<img src="ryzo-logo.jpeg" class="loader-logo" alt="Ryzo">
+<div class="loader-ring"></div>
+</div>
+</div>
+
+<header class="header">
+<div class="header-top">
+<a href="#home" class="logo">
+<img src="ryzo-logo.jpeg" alt="Ryzo Logo">
+</a>
+<div class="search">
+<input id="searchInput" type="text" autocomplete="off" placeholder="Search products, gadgets & more...">
+<span class="search-icon">🔍</span>
+</div>
+<div class="header-buttons">
+<button class="header-btn" id="wishlistButton" title="Wishlist">♡</button>
+<button class="header-btn" id="cartButton" title="Shopping Cart">🛒<span class="cart-count" id="cartCount">0</span></button>
+</div>
+</div>
+
+<nav class="navigation">
+<a href="#home" class="active">Home</a>
+<a href="products.html">Products</a>
+<a href="#categories">Categories</a>
+<a href="#about">About Us</a>
+<a href="#team">Our Team</a>
+<a href="#services">Our Other Services</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<main id="home">
+
+<section class="hero">
+<div class="hero-content">
+<div class="hero-badge">✦ Welcome to the new Ryzo</div>
+<h1>Everything you need.<br><span>One place.</span></h1>
+<p>Discover technology, gadgets, electronics and everyday essentials through a modern shopping experience built by Ryzo.</p>
+<div class="hero-buttons">
+<button class="primary-btn" onclick="window.location.href='products.html'">Explore Products →</button>
+<button class="secondary-btn" onclick="scrollToSection('about')">Discover Ryzo</button>
+</div>
+</div>
+<div class="hero-decoration"></div>
+</section>
+
+<section class="section" id="categories">
+<div class="section-header">
+<div>
+<div class="section-title">Browse Categories</div>
+<div class="section-subtitle">Find what you're looking for faster.</div>
+</div>
+</div>
+
+<div class="categories">
+<div class="category" data-category="Mobile"><div class="category-icon">📱</div><div class="category-name">Mobile</div></div>
+<div class="category" data-category="Computers"><div class="category-icon">💻</div><div class="category-name">Computers</div></div>
+<div class="category" data-category="Audio"><div class="category-icon">🎧</div><div class="category-name">Audio</div></div>
+<div class="category" data-category="Electronics"><div class="category-icon">🔌</div><div class="category-name">Electronics</div></div>
+<div class="category" data-category="Gaming"><div class="category-icon">🎮</div><div class="category-name">Gaming</div></div>
+<div class="category" data-category="Home"><div class="category-icon">🏠</div><div class="category-name">Home</div></div>
+</div>
+</section>
+
+<section class="section">
+<div class="features">
+
+<div class="feature"><div class="feature-icon">🚚</div><div><h3>Fast Delivery</h3><p>Products delivered directly to your doorstep.</p></div></div>
+<div class="feature"><div class="feature-icon">🔒</div><div><h3>Trusted Shopping</h3><p>A simple and reliable way to shop online.</p></div></div>
+<div class="feature"><div class="feature-icon">💬</div><div><h3>WhatsApp Ordering</h3><p>Contact us directly before placing your order.</p></div></div>
+
+</div>
+</section>
+
+<section class="section" id="about">
+<div class="about">
+<div class="about-content">
+<div class="about-label">About Ryzo</div>
+<h2>Built with technology. Driven by innovation.</h2>
+<p><strong>Ryzo</strong> is a modern online marketplace created with a passion for technology, innovation and convenient online shopping.</p>
+<p>Our goal is to bring useful tech products, gadgets, electronics and everyday products together in one simple and user-friendly platform.</p>
+<p>We focus on quality products, fair pricing, easy ordering and reliable customer communication.</p>
+<p>Ryzo is continuously growing, with a vision to become a trusted online marketplace where customers can discover, compare and order products easily.</p>
+</div>
+<div class="about-glow"></div>
+</div>
+</section>
+
+<section class="section" id="team">
+<div class="section-header">
+<div>
+<div class="section-title">Meet Our Team</div>
+<div class="section-subtitle">The people behind Ryzo.</div>
+</div>
+</div>
+
+<div class="team">
+
+<div class="team-card">
+<div class="team-avatar">HH</div>
+<div>
+<div class="team-name">W.Hasith Himansa Kumara</div>
+<div class="team-role">Co-Founder & Developer</div>
+<div class="team-description">Responsible for the technical development, website design, systems and digital side of Ryzo.</div>
+</div>
+</div>
+
+<div class="team-card">
+<div class="team-avatar">SP</div>
+<div>
+<div class="team-name">W.A.Sasidu Sathsara Pahantharu</div>
+<div class="team-role">Co-Founder</div>
+<div class="team-description">Working alongside the team to develop Ryzo, manage products and grow the Ryzo brand.</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="section" id="services">
+<div class="section-header">
+<div>
+<div class="section-title">Our Other Services</div>
+<div class="section-subtitle">Explore more projects from our team.</div>
+</div>
+</div>
+
+<div class="services">
+
+<div class="service-card">
+<div class="service-icon">💻</div>
+<h3>HHK Tech Store</h3>
+<p>Explore our dedicated technology store for tech products, electronics, gadgets and technology-related services.</p>
+<a class="service-link" href="https://hasithhimansa.github.io/HHKtech-Store/" target="_blank" rel="noopener">Visit HHK Tech Store →</a>
+</div>
+
+<div class="service-card">
+<div class="service-icon">🚀</div>
+<h3>HHK Tech Store Online</h3>
+<p>Visit the alternative online version of HHK Tech Store and explore our technology-focused projects.</p>
+<a class="service-link" href="https://hhktechstore.netlify.app/" target="_blank" rel="noopener">Visit Online Store →</a>
+</div>
+
+</div>
+</section>
+
+<section class="section" id="contact">
+<div class="contact">
+<h2>Ready to order?</h2>
+<p>Add products to your cart and send your order directly through WhatsApp.</p>
+<a class="whatsapp" href="https://wa.me/94782865641" target="_blank" rel="noopener">💬 Chat with Ryzo on WhatsApp</a>
+<br><br>
+<span style="color:#777;font-size:12px;">+94 78 286 5641</span>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="footer-grid">
+
+<div>
+<div class="footer-logo"><img src="ryzo-logo.jpeg" alt="Ryzo Logo"></div>
+<p class="footer-description">Ryzo is a modern online marketplace focused on technology, gadgets, electronics and convenient online shopping.</p>
+</div>
+
+<div>
+<h3>Explore</h3>
+<a href="#home">Home</a>
+<a href="products.html">Products</a>
+<a href="#categories">Categories</a>
+<a href="#about">About Us</a>
+</div>
+
+<div>
+<h3>Company</h3>
+<a href="#team">Our Team</a>
+<a href="#services">Other Services</a>
+<a href="#contact">Contact</a>
+</div>
+
+<div>
+<h3>Contact</h3>
+<a href="https://wa.me/94782865641" target="_blank">WhatsApp</a>
+<a href="#contact">+94 78 286 5641</a>
+</div>
+
+</div>
+
+<div class="copyright">
+© 2026 Ryzo. All Rights Reserved.
+<br><br>
+Built by Hasith Himansa Kumara & K.A.Sasidu Sathsara Pahantharu.
+</div>
+</footer>
+
+<div class="overlay" id="cartOverlay"></div>
+
+<aside class="cart-drawer" id="cartDrawer">
+<div class="cart-header">
+<h2>🛒 Your Cart</h2>
+<button class="close-btn" id="closeCart">✕</button>
+</div>
+<div class="cart-items" id="cartItems"></div>
+<div class="cart-footer">
+<div class="total-row"><span>Total</span><span id="cartTotal">Rs. 0</span></div>
+<button class="checkout-btn" id="checkoutButton">💬 Checkout via WhatsApp</button>
+</div>
+</aside>
+
+<div class="modal" id="checkoutModal">
+<div class="modal-box">
+
+<div class="modal-header">
+<h2>Complete Your Order</h2>
+<button class="close-btn" id="closeCheckoutModal">✕</button>
+</div>
+
+<div class="form-group">
+<label>Your Name</label>
+<input id="customerName" placeholder="Enter your name">
+</div>
+
+<div class="form-group">
+<label>Phone Number</label>
+<input id="customerPhone" placeholder="07XXXXXXXX">
+</div>
+
+<div class="form-group">
+<label>Delivery Address</label>
+<textarea id="customerAddress" placeholder="Enter your delivery address"></textarea>
+</div>
+
+<div class="form-group">
+<label>Additional Note</label>
+<textarea id="customerNote" placeholder="Optional"></textarea>
+</div>
+
+<div class="checkout-summary" id="checkoutSummary"></div>
+
+<button class="checkout-submit" id="sendOrder">💬 Send Order on WhatsApp</button>
+
+</div>
+</div>
+
+<div class="modal" id="productModal">
+<div class="modal-box">
+
+<div class="modal-header">
+<h2 id="detailName">Product</h2>
+<button class="close-btn" onclick="closeProductModal()">✕</button>
+</div>
+
+<img id="detailImage" style="width:100%;height:250px;object-fit:cover;border-radius:15px;background:#f4f4f5" alt="Product">
+
+<div style="padding-top:18px;">
+
+<div id="detailCategory" style="color:#8b5cf6;font-size:11px;font-weight:800;text-transform:uppercase;margin-bottom:8px"></div>
+
+<div id="detailPrice" style="font-size:25px;font-weight:900;margin-bottom:12px"></div>
+
+<p id="detailDescription" style="color:#777;font-size:13px;line-height:1.7;margin-bottom:20px"></p>
+
+<button id="detailAddButton" class="checkout-btn" style="background:#111">🛒 Add to Cart</button>
+
+<div class="detail-related" id="detailRelated">
+<h3>Related Products</h3>
+<div class="detail-related-list" id="detailRelatedList"></div>
+</div>
+
+</div>
+</div>
+</div>
+
+<div class="toast" id="toast">Added to cart</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+const SUPABASE_URL =
+"https://otighjutywyqorbosach.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_Wr6kcYrmPn2Hc6iOxfb4_g_4f03cThL";
+
+const supabaseClient =
+window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+const WHATSAPP="94782865641";
+
+let products=[];
+let cart=JSON.parse(localStorage.getItem("ryzoCart")||"[]");
+let wishlist=JSON.parse(localStorage.getItem("ryzoWishlist")||"[]");
+let selectedCategory="all";
+let currentDetailProduct=null;
+
+document.addEventListener("DOMContentLoaded",async()=>{
+updateCartUI();
+setupHomeEvents();
+
+setTimeout(()=>{
+document.getElementById("loadingScreen").classList.add("hide");
+},1000);
+});
+
+/* =========================================================
+   PRODUCT DATA
+   IMPORTANT:
+   Admin stores image in image_url.
+   This index reads image_url.
+========================================================= */
+
+function getProductImage(product){
+
+return product.image_url ||
+       product.image ||
+       "https://via.placeholder.com/600x500?text=Ryzo";
+
+}
+
+function getProductId(product){
+return Number(product.id);
+}
+
+async function loadProducts(){
+
+const grid=document.getElementById("productGrid");
+
+const {data,error}=await supabaseClient
+.from("products")
+.select("*")
+.order("created_at",{ascending:false});
+
+if(error){
+
+console.error(error);
+
+grid.innerHTML=`
+<div class="empty-products">
+<div class="icon">⚠️</div>
+<h3>Unable to load products</h3>
+<p>Please refresh the page and try again.</p>
+</div>`;
+
+return;
+}
+
+products=data||[];
+
+renderCurrentProducts();
+
+}
+
+function createProductCard(product){
+
+const card=document.createElement("div");
+
+card.className="product";
+
+const stock=Number(product.stock||0);
+const isOut=stock<=0;
+
+const isWishlisted=
+wishlist.some(
+id=>Number(id)===Number(product.id)
+);
+
+const image=getProductImage(product);
+
+card.innerHTML=`
+
+<div
+class="product-image"
+onclick="openProductModal(${getProductId(product)})"
+style="cursor:pointer">
+
+<div class="badge ${isOut?"out-badge":""}">
+${isOut?"OUT OF STOCK":(product.badge||"RYZO")}
+</div>
+
+<button
+class="wishlist ${isWishlisted?"active":""}"
+onclick="toggleWishlist(event,${getProductId(product)})">
+
+${isWishlisted?"♥":"♡"}
+
+</button>
+
+<img
+src="${escapeHTML(image)}"
+alt="${escapeHTML(product.name||"Product")}"
+loading="lazy"
+onerror="this.src='https://via.placeholder.com/600x500?text=Ryzo'">
+
+</div>
+
+<div class="product-info">
+
+<div class="product-category">
+${escapeHTML(product.category||"General")}
+</div>
+
+<div
+class="product-name"
+onclick="openProductModal(${getProductId(product)})"
+style="cursor:pointer">
+
+${escapeHTML(product.name||"Unnamed Product")}
+
+</div>
+
+<div class="product-description">
+
+${escapeHTML(
+product.description||
+"Quality product from Ryzo."
+)}
+
+</div>
+
+<div class="rating">
+★★★★★ &nbsp; Ryzo
+</div>
+
+<div class="price-row">
+
+<div class="price">
+Rs. ${formatPrice(product.price)}
+</div>
+
+<button
+class="order-btn"
+${isOut?"disabled":""}
+onclick="addToCart(${getProductId(product)})">
+
+${isOut?"Unavailable":"+ Cart"}
+
+</button>
+
+</div>
+
+<div
+class="stock-text ${
+stock>0&&stock<=5?"low":""
+}">
+
+${
+isOut
+?"Currently unavailable"
+:stock<=5
+?`Only ${stock} left`
+:`${stock} in stock`
+}
+
+</div>
+
+</div>
+`;
+
+return card;
+
+}
+
+function renderProducts(list){
+
+const grid=document.getElementById("productGrid");
+
+grid.innerHTML="";
+
+if(!list.length){
+
+grid.innerHTML=`
+<div class="empty-products">
+<div class="icon">📦</div>
+<h3>No products found</h3>
+<p>Try another search or category.</p>
+</div>`;
+
+return;
+}
+
+list.forEach((product,index)=>{
+
+const card=createProductCard(product);
+
+card.style.animationDelay=
+`${index*0.05}s`;
+
+grid.appendChild(card);
+
+});
+
+}
+
+/* =========================================================
+   SEARCH RELEVANCE
+========================================================= */
+
+function wordList(text){
+
+return String(text||"")
+.toLowerCase()
+.split(/[^a-z0-9]+/)
+.filter(word=>word.length>=2);
+
+}
+
+function calculateSearchScore(product,query){
+
+const q=String(query||"").toLowerCase().trim();
+
+const name=
+String(product.name||"").toLowerCase();
+
+const category=
+String(product.category||"").toLowerCase();
+
+const description=
+String(product.description||"").toLowerCase();
+
+let score=0;
+
+if(name===q){
+score+=1000;
+}
+
+if(name.includes(q)){
+score+=500;
+}
+
+if(category===q){
+score+=300;
+}
+
+if(category.includes(q)){
+score+=150;
+}
+
+wordList(q).forEach(word=>{
+
+if(name.includes(word)){
+score+=100;
+}
+
+if(category.includes(word)){
+score+=50;
+}
+
+if(description.includes(word)){
+score+=25;
+}
+
+});
+
+return score;
+
+}
+
+/* =========================================================
+   SEARCH RELATED
+========================================================= */
+
+function productSimilarity(source,target){
+
+const sourceName=
+String(source.name||"").toLowerCase();
+
+const targetName=
+String(target.name||"").toLowerCase();
+
+const sourceCategory=
+String(source.category||"").toLowerCase();
+
+const targetCategory=
+String(target.category||"").toLowerCase();
+
+const sourceDescription=
+String(source.description||"").toLowerCase();
+
+const targetDescription=
+String(target.description||"").toLowerCase();
+
+let score=0;
+
+if(
+sourceCategory &&
+targetCategory &&
+sourceCategory===targetCategory
+){
+score+=100;
+}
+
+if(sourceName && targetName){
+
+wordList(sourceName).forEach(word=>{
+
+if(targetName.includes(word)){
+score+=25;
+}
+
+});
+
+}
+
+if(sourceDescription && targetName){
+
+wordList(sourceDescription)
+.slice(0,20)
+.forEach(word=>{
+
+if(
+word.length>=4 &&
+targetName.includes(word)
+){
+score+=8;
+}
+
+});
+
+}
+
+if(sourceName && targetDescription){
+
+wordList(sourceName)
+.forEach(word=>{
+
+if(
+word.length>=3 &&
+targetDescription.includes(word)
+){
+score+=5;
+}
+
+});
+
+}
+
+return score;
+
+}
+
+function findRelatedProducts(
+sourceProducts,
+excludeIds=[]
+){
+
+const excluded=
+new Set(
+excludeIds.map(Number)
+);
+
+const scores=
+products
+.filter(
+product=>
+!excluded.has(
+Number(product.id)
+)
+)
+.map(product=>{
+
+let score=0;
+
+sourceProducts.forEach(source=>{
+
+score +=
+productSimilarity(
+source,
+product
+);
+
+});
+
+return {
+product,
+score
+};
+
+})
+.filter(item=>item.score>0)
+.sort((a,b)=>b.score-a.score);
+
+const unique=new Map();
+
+scores.forEach(item=>{
+
+unique.set(
+Number(item.product.id),
+item.product
+);
+
+});
+
+return Array.from(
+unique.values()
+);
+
+}
+
+/* =========================================================
+   RENDER CURRENT PRODUCTS
+========================================================= */
+
+function renderCurrentProducts(){
+
+const query=
+document
+.getElementById("searchInput")
+.value
+.trim()
+.toLowerCase();
+
+let visibleProducts=[];
+
+if(query){
+
+visibleProducts=
+products
+.map(product=>({
+product,
+score:
+calculateSearchScore(
+product,
+query
+)
+}))
+.filter(item=>item.score>0)
+.sort((a,b)=>b.score-a.score)
+.map(item=>item.product);
+
+renderProducts(visibleProducts);
+
+document
+.getElementById("searchStatus")
+.classList.add("show");
+
+document
+.getElementById("searchStatusText")
+.textContent=
+`"${document.getElementById("searchInput").value.trim()}"`;
+
+const related=
+findRelatedProducts(
+visibleProducts,
+visibleProducts.map(
+p=>Number(p.id)
+)
+);
+
+renderRelatedProducts(
+related,
+document.getElementById("searchInput").value.trim()
+);
+
+return;
+}
+
+visibleProducts=
+products.filter(product=>{
+
+if(
+selectedCategory===
+"all"
+){
+return true;
+}
+
+return String(
+product.category||""
+).toLowerCase()===
+selectedCategory.toLowerCase();
+
+});
+
+renderProducts(visibleProducts);
+
+document
+.getElementById("searchStatus")
+.classList.remove("show");
+
+document
+.getElementById("relatedSection")
+.style.display="none";
+
+}
+
+function renderRelatedProducts(
+relatedList,
+query
+){
+
+const section=
+document.getElementById(
+"relatedSection"
+);
+
+const grid=
+document.getElementById(
+"relatedGrid"
+);
+
+if(!relatedList.length){
+
+section.style.display="none";
+
+return;
+}
+
+section.style.display="block";
+
+document
+.getElementById("relatedSubtitle")
+.textContent=
+query
+?`Products related to "${query}".`
+:"Products you may also like.";
+
+grid.innerHTML="";
+
+relatedList.forEach(
+(product,index)=>{
+
+const card=
+createProductCard(product);
+
+card.style.animationDelay=
+`${index*.05}s`;
+
+grid.appendChild(card);
+
+});
+
+}
+
+/* =========================================================
+   CLEAR SEARCH
+========================================================= */
+
+function clearSearch(){
+
+document
+.getElementById("searchInput")
+.value="";
+
+selectedCategory="all";
+
+document
+.getElementById("categoryFilter")
+.value="all";
+
+document
+.querySelectorAll(".category")
+.forEach(c=>
+c.classList.remove("selected")
+);
+
+renderCurrentProducts();
+
+}
+
+/* =========================================================
+   CART
+========================================================= */
+
+function addToCart(id){
+
+const product=
+products.find(
+p=>Number(p.id)===Number(id)
+);
+
+if(!product)return;
+
+if(Number(product.stock||0)<=0){
+
+showToast(
+"This product is out of stock."
+);
+
+return;
+}
+
+const existing=
+cart.find(
+item=>Number(item.id)===Number(id)
+);
+
+if(existing){
+
+if(
+existing.quantity<
+Number(product.stock)
+){
+
+existing.quantity++;
+
+}else{
+
+showToast(
+"Maximum available stock reached."
+);
+
+return;
+
+}
+
+}else{
+
+cart.push({
+
+id:product.id,
+name:product.name,
+price:Number(product.price||0),
+image:getProductImage(product),
+quantity:1,
+stock:Number(product.stock||0)
+
+});
+
+}
+
+saveCart();
+updateCartUI();
+
+showToast(
+"✓ Added to your cart"
+);
+
+}
+
+function saveCart(){
+
+localStorage.setItem(
+"ryzoCart",
+JSON.stringify(cart)
+);
+
+}
+
+function updateCartUI(){
+
+saveCart();
+
+const count=
+cart.reduce(
+(total,item)=>
+total+
+Number(item.quantity),
+0
+);
+
+document
+.getElementById("cartCount")
+.textContent=count;
+
+const container=
+document.getElementById(
+"cartItems"
+);
+
+if(!cart.length){
+
+container.innerHTML=`
+<div class="cart-empty">
+<div style="font-size:45px">🛒</div>
+<br>
+<strong>Your cart is empty</strong>
+<br><br>
+<span style="font-size:12px">
+Add products to start shopping.
+</span>
+</div>`;
+
+document
+.getElementById("cartTotal")
+.textContent="Rs. 0";
+
+return;
+
+}
+
+container.innerHTML="";
+
+cart.forEach(item=>{
+
+const div=
+document.createElement("div");
+
+div.className="cart-item";
+
+div.innerHTML=`
+
+<img
+src="${escapeHTML(
+item.image||
+"https://via.placeholder.com/100"
+)}"
+alt="${escapeHTML(item.name)}">
+
+<div class="cart-item-info">
+
+<div class="cart-item-name">
+${escapeHTML(item.name)}
+</div>
+
+<div class="cart-item-price">
+Rs. ${formatPrice(item.price)}
+</div>
+
+<div class="qty">
+
+<button
+onclick="changeQuantity(${Number(item.id)},-1)">
+−
+</button>
+
+<strong>
+${item.quantity}
+</strong>
+
+<button
+onclick="changeQuantity(${Number(item.id)},1)">
++
+</button>
+
+</div>
+
+<button
+class="remove-item"
+onclick="removeFromCart(${Number(item.id)})">
+
+Remove
+
+</button>
+
+</div>
+`;
+
+container.appendChild(div);
+
+});
+
+const total=
+cart.reduce(
+(sum,item)=>
+sum+
+Number(item.price)*
+Number(item.quantity),
+0
+);
+
+document
+.getElementById("cartTotal")
+.textContent=
+"Rs. "+formatPrice(total);
+
+}
+
+function changeQuantity(id,change){
+
+const item=
+cart.find(
+p=>Number(p.id)===Number(id)
+);
+
+if(!item)return;
+
+const product=
+products.find(
+p=>Number(p.id)===Number(id)
+);
+
+item.quantity+=change;
+
+if(
+product &&
+item.quantity>
+Number(product.stock)
+){
+
+item.quantity=
+Number(product.stock);
+
+}
+
+if(item.quantity<=0){
+
+cart=
+cart.filter(
+p=>Number(p.id)!==Number(id)
+);
+
+}
+
+saveCart();
+updateCartUI();
+
+}
+
+function removeFromCart(id){
+
+cart=
+cart.filter(
+item=>
+Number(item.id)!==
+Number(id)
+);
+
+saveCart();
+updateCartUI();
+
+}
+
+/* =========================================================
+   WISHLIST
+========================================================= */
+
+function toggleWishlist(event,id){
+
+event.stopPropagation();
+
+const numericId=Number(id);
+
+const index=
+wishlist.findIndex(
+x=>Number(x)===numericId
+);
+
+if(index===-1){
+
+wishlist.push(numericId);
+
+showToast(
+"♥ Added to wishlist"
+);
+
+}else{
+
+wishlist.splice(
+index,
+1
+);
+
+showToast(
+"Removed from wishlist"
+);
+
+}
+
+localStorage.setItem(
+"ryzoWishlist",
+JSON.stringify(wishlist)
+);
+
+renderCurrentProducts();
+
+}
+
+/* =========================================================
+   PRODUCT DETAIL
+========================================================= */
+
+function openProductModal(id){
+
+const product=
+products.find(
+p=>Number(p.id)===Number(id)
+);
+
+if(!product)return;
+
+currentDetailProduct=
+product;
+
+document
+.getElementById("detailName")
+.textContent=
+product.name||"Product";
+
+document
+.getElementById("detailCategory")
+.textContent=
+product.category||"General";
+
+document
+.getElementById("detailPrice")
+.textContent=
+"Rs. "+
+formatPrice(
+product.price
+);
+
+document
+.getElementById("detailDescription")
+.textContent=
+product.description||
+"Quality product available from Ryzo.";
+
+document
+.getElementById("detailImage")
+.src=
+getProductImage(product);
+
+const button=
+document.getElementById(
+"detailAddButton"
+);
+
+if(
+Number(product.stock||0)<=0
+){
+
+button.disabled=true;
+button.textContent=
+"Out of Stock";
+
+}else{
+
+button.disabled=false;
+button.textContent=
+"🛒 Add to Cart";
+
+}
+
+const related=
+findRelatedProducts(
+[product],
+[Number(product.id)]
+)
+.slice(0,8);
+
+const relatedContainer=
+document.getElementById(
+"detailRelatedList"
+);
+
+relatedContainer.innerHTML="";
+
+if(!related.length){
+
+document
+.getElementById("detailRelated")
+.style.display="none";
+
+}else{
+
+document
+.getElementById("detailRelated")
+.style.display="block";
+
+related.forEach(item=>{
+
+const div=
+document.createElement("div");
+
+div.className=
+"detail-related-item";
+
+div.innerHTML=`
+
+<img
+src="${escapeHTML(
+getProductImage(item)
+)}"
+alt="${escapeHTML(item.name)}">
+
+<strong>
+${escapeHTML(item.name)}
+</strong>
+
+<span>
+Rs. ${formatPrice(item.price)}
+</span>
+
+`;
+
+div.onclick=()=>{
+
+openProductModal(
+item.id
+);
+
+};
+
+relatedContainer
+.appendChild(div);
+
+});
+
+}
+
+document
+.getElementById("productModal")
+.classList.add("show");
+
+}
+
+function closeProductModal(){
+
+document
+.getElementById("productModal")
+.classList.remove("show");
+
+}
+
+/* =========================================================
+   CHECKOUT
+========================================================= */
+
+function openCheckout(){
+
+if(!cart.length){
+
+showToast(
+"Your cart is empty."
+);
+
+return;
+
+}
+
+let html="";
+
+cart.forEach(item=>{
+
+html+=`
+
+<div style="
+display:flex;
+justify-content:space-between;
+margin-bottom:7px;
+">
+
+<span>
+${escapeHTML(item.name)}
+× ${item.quantity}
+</span>
+
+<strong>
+Rs. ${formatPrice(
+item.price*
+item.quantity
+)}
+</strong>
+
+</div>
+
+`;
+
+});
+
+const total=
+cart.reduce(
+(sum,item)=>
+sum+
+item.price*
+item.quantity,
+0
+);
+
+html+=`
+
+<hr style="
+border:0;
+border-top:1px solid #ddd;
+margin:12px 0;
+">
+
+<div style="
+display:flex;
+justify-content:space-between;
+font-weight:800;
+">
+
+<span>
+Total
+</span>
+
+<span>
+Rs. ${formatPrice(total)}
+</span>
+
+</div>
+
+`;
+
+document
+.getElementById("checkoutSummary")
+.innerHTML=html;
+
+document
+.getElementById("checkoutModal")
+.classList.add("show");
+
+}
+
+function sendWhatsAppOrder(){
+
+const name=
+document
+.getElementById("customerName")
+.value
+.trim();
+
+const phone=
+document
+.getElementById("customerPhone")
+.value
+.trim();
+
+const address=
+document
+.getElementById("customerAddress")
+.value
+.trim();
+
+const note=
+document
+.getElementById("customerNote")
+.value
+.trim();
+
+if(
+!name||
+!phone||
+!address
+){
+
+showToast(
+"Please fill in your name, phone and address."
+);
+
+return;
+
+}
+
+let lines=[];
+
+lines.push(
+"🛒 RYZO NEW ORDER"
+);
+lines.push("");
+
+lines.push(
+"👤 Name: "+
+name
+);
+
+lines.push(
+"📱 Phone: "+
+phone
+);
+
+lines.push(
+"📍 Address: "+
+address
+);
+
+lines.push("");
+
+lines.push(
+"📦 ORDER ITEMS"
+);
+
+cart.forEach(item=>{
+
+lines.push(
+`• ${item.name} × ${item.quantity} — Rs. ${item.price*item.quantity}`
+);
+
+});
+
+const total=
+cart.reduce(
+(sum,item)=>
+sum+
+item.price*
+item.quantity,
+0
+);
+
+lines.push("");
+
+lines.push(
+`💰 TOTAL: Rs. ${total}`
+);
+
+if(note){
+
+lines.push(
+"",
+`📝 Note: ${note}`
+);
+
+}
+
+lines.push(
+"",
+"Order placed through Ryzo website."
+);
+
+window.open(
+"https://wa.me/"+
+WHATSAPP+
+"?text="+
+encodeURIComponent(
+lines.join("\n")
+),
+"_blank"
+);
+
+}
+
+/* =========================================================
+   EVENTS
+========================================================= */
+
+function setupHomeEvents(){
+const cartButton=document.getElementById("cartButton");
+if(cartButton) cartButton.addEventListener("click",openCart);
+const closeCartButton=document.getElementById("closeCart");
+if(closeCartButton) closeCartButton.addEventListener("click",closeCart);
+const overlay=document.getElementById("cartOverlay");
+if(overlay) overlay.addEventListener("click",closeCart);
+const checkoutButton=document.getElementById("checkoutButton");
+if(checkoutButton) checkoutButton.addEventListener("click",openCheckout);
+const closeCheckoutButton=document.getElementById("closeCheckoutModal");
+if(closeCheckoutButton) closeCheckoutButton.addEventListener("click",closeCheckout);
+const sendOrder=document.getElementById("sendOrder");
+if(sendOrder) sendOrder.addEventListener("click",sendWhatsAppOrder);
+const wishlistButton=document.getElementById("wishlistButton");
+if(wishlistButton) wishlistButton.addEventListener("click",()=>window.location.href="products.html?wishlist=1");
+}
+
+function setupEvents(){
+
+document
+.getElementById("searchInput")
+.addEventListener(
+"input",
+renderCurrentProducts
+);
+
+document
+.getElementById("categoryFilter")
+.addEventListener(
+"change",
+function(){
+
+selectedCategory=
+this.value;
+
+document
+.querySelectorAll(".category")
+.forEach(
+c=>
+c.classList.toggle(
+"selected",
+c.dataset.category===
+selectedCategory
+)
+);
+
+renderCurrentProducts();
+
+});
+
+document
+.querySelectorAll(".category")
+.forEach(
+category=>{
+
+category.addEventListener(
+"click",
+function(){
+
+selectedCategory=
+this.dataset.category;
+
+document
+.getElementById("categoryFilter")
+.value=
+selectedCategory;
+
+document
+.querySelectorAll(".category")
+.forEach(
+c=>
+c.classList.remove(
+"selected"
+)
+);
+
+this.classList.add(
+"selected"
+);
+
+renderCurrentProducts();
+
+scrollToProducts();
+
+});
+
+}
+);
+
+document
+.getElementById("cartButton")
+.addEventListener(
+"click",
+openCart
+);
+
+document
+.getElementById("closeCart")
+.addEventListener(
+"click",
+closeCart
+);
+
+document
+.getElementById("cartOverlay")
+.addEventListener(
+"click",
+closeCart
+);
+
+document
+.getElementById("checkoutButton")
+.addEventListener(
+"click",
+openCheckout
+);
+
+document
+.getElementById("closeCheckoutModal")
+.addEventListener(
+"click",
+closeCheckout
+);
+
+document
+.getElementById("sendOrder")
+.addEventListener(
+"click",
+sendWhatsAppOrder
+);
+
+document
+.getElementById("detailAddButton")
+.addEventListener(
+"click",
+function(){
+
+if(
+currentDetailProduct
+){
+
+addToCart(
+currentDetailProduct.id
+);
+
+closeProductModal();
+
+}
+
+});
+
+document
+.getElementById("wishlistButton")
+.addEventListener(
+"click",
+function(){
+
+if(!wishlist.length){
+
+showToast(
+"Your wishlist is empty."
+);
+
+return;
+
+}
+
+const wished=
+products.filter(
+p=>
+wishlist.some(
+id=>Number(id)===Number(p.id)
+)
+);
+
+selectedCategory="all";
+
+document
+.getElementById("categoryFilter")
+.value="all";
+
+renderProducts(wished);
+
+document
+.getElementById("relatedSection")
+.style.display="none";
+
+scrollToProducts();
+
+showToast(
+"Showing your wishlist"
+);
+
+});
+
+document
+.getElementById("checkoutModal")
+.addEventListener(
+"click",
+e=>{
+
+if(
+e.target===
+e.currentTarget
+){
+
+closeCheckout();
+
+}
+
+});
+
+document
+.getElementById("productModal")
+.addEventListener(
+"click",
+e=>{
+
+if(
+e.target===
+e.currentTarget
+){
+
+closeProductModal();
+
+}
+
+});
+
+document.addEventListener(
+"keydown",
+e=>{
+
+if(e.key==="Escape"){
+
+closeCart();
+closeCheckout();
+closeProductModal();
+
+}
+
+});
+
+}
+
+function openCart(){
+
+document
+.getElementById("cartDrawer")
+.classList.add("open");
+
+document
+.getElementById("cartOverlay")
+.classList.add("show");
+
+}
+
+function closeCart(){
+
+document
+.getElementById("cartDrawer")
+.classList.remove("open");
+
+document
+.getElementById("cartOverlay")
+.classList.remove("show");
+
+}
+
+function closeCheckout(){
+
+document
+.getElementById("checkoutModal")
+.classList.remove("show");
+
+}
+
+function scrollToProducts(){
+window.location.href="products.html";
+}
+
+function scrollToSection(id){
+
+const el=
+document.getElementById(id);
+
+if(el){
+
+el.scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+}
+
+function formatPrice(value){
+
+return Number(
+value||0
+).toLocaleString(
+"en-LK"
+);
+
+}
+
+function showToast(message){
+
+const toast=
+document.getElementById(
+"toast"
+);
+
+toast.textContent=
+message;
+
+toast.classList.add(
+"show"
+);
+
+clearTimeout(
+window.ryzoToast
+);
+
+window.ryzoToast=
+setTimeout(
+()=>{
+toast.classList.remove(
+"show"
+);
+},
+2200
+);
+
+}
+
+function escapeHTML(value){
+
+return String(
+value??""
+)
+.replace(/&/g,"&amp;")
+.replace(/</g,"&lt;")
+.replace(/>/g,"&gt;")
+.replace(/"/g,"&quot;")
+.replace(/'/g,"&#039;");
+
+}
+
+// Extra reveal animations
+(function(){
+  const items=document.querySelectorAll('.section,.feature,.team-card,.service-card');
+  const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');obs.unobserve(e.target)}})},{threshold:.12});
+  items.forEach(el=>{el.style.opacity='0';el.style.transform='translateY(24px)';el.style.transition='opacity .7s ease, transform .7s ease';obs.observe(el)});
+  const style=document.createElement('style');
+  style.textContent='.in-view{opacity:1!important;transform:translateY(0)!important}';
+  document.head.appendChild(style);
+})();
+
+</script>
+
+</body>
+</html>
